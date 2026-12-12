@@ -116,8 +116,11 @@ export class DeskView {
     for (const button of document.querySelectorAll('[data-requires-run]')) {
       button.disabled = !current;
     }
-    this.sign.disabled = this.isSaving || !sample || sample.readableAt === null
-      || sample.readableAt > current.run.recipe.windowMs;
+    const artwork = sample?.artwork;
+    const heroMissing = artwork ? artwork.state !== 'ready' : !sample?.geometry?.hero?.naturalWidth;
+    const withinWindow = sample && (sample.readableAt === null || sample.readableAt <= current.run.recipe.windowMs);
+    this.sign.disabled = this.isSaving || !sample || !withinWindow || heroMissing;
+    document.querySelector('#sign-trial').disabled = this.isSaving || !sample || !withinWindow || !heroMissing;
   }
 
   showArchive(entries) {
@@ -129,6 +132,10 @@ export class DeskView {
     for (const entry of entries) {
       const li = node('li');
       const link = pill(`${entry.name} · ${entry.title}`, `/proofs/${entry.id}`);
+      if (entry.kind === 'trial') {
+        const tag = node('em', '缺图试样', 'record-kind trial-kind');
+        link.append(' ', tag);
+      }
       const meta = node('span', `${entry.paper} · ${entry.savedAt.slice(0, 16).replace('T', ' ')} UTC`);
       const summary = node('small', entry.plan);
       li.append(link, meta, summary);

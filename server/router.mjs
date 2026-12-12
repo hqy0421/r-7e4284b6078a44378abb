@@ -4,7 +4,7 @@ import { materialFor } from '../delivery/materials.mjs';
 import { renderPreview } from '../layout/preview.mjs';
 import { renderDesk } from '../workspace/shell.mjs';
 import { renderPrint } from '../press/print.mjs';
-import { createProof, eligibility } from '../press/record.mjs';
+import { createProof, createTrialProof, eligibility } from '../press/record.mjs';
 import { problem, validateTrace } from '../press/validation.mjs';
 import { html, inputJson, json, send, serveModule } from './http.mjs';
 import { publicRun } from './runs.mjs';
@@ -65,9 +65,12 @@ async function handleProofs(request, response, id, { archive, runs }) {
     return;
   }
   if (!id && method === 'POST') {
-    const { token, trace } = await inputJson(request);
+    const { token, trace, kind } = await inputJson(request);
     const run = runs.get(token);
-    const proof = createProof({ run, trace: validateTrace(trace) });
+    const checked = validateTrace(trace);
+    const proof = kind === 'trial'
+      ? createTrialProof({ run, trace: checked })
+      : createProof({ run, trace: checked });
     json(response, 201, archive.save(proof));
     return;
   }

@@ -295,6 +295,20 @@ button.primary:hover:not(:disabled) {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+.record-kind {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.trial-kind {
+  color: #7a4216;
+  background: #fbeeda;
+  border: 1px solid #d6a06a;
+  letter-spacing: .05em;
+}
 @media (max-width: 690px) {
   .desk-header {
     align-items: flex-start;

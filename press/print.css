@@ -79,6 +79,45 @@ body {
   margin-top: 6px;
   font-size: 13px;
 }
+.trial-banner {
+  max-width: 880px;
+  margin: 14px auto 0;
+  padding: 12px 18px;
+  border: 2px solid #a35b22;
+  border-radius: 8px;
+  background: #fbeeda;
+  color: #7a4216;
+  display: grid;
+  gap: 4px;
+}
+.trial-banner strong {
+  letter-spacing: .08em;
+}
+.trial-banner span {
+  font-size: 13px;
+}
+.proof-art.is-missing {
+  border: 1px dashed #a35b22;
+  padding: 0;
+}
+.missing-slot {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(-45deg, #f3efe4, #f3efe4 14px, #ece5d4 14px, #ece5d4 28px);
+  border-bottom: 1px solid #e0d3bc;
+}
+.missing-slot span {
+  padding: 8px 14px;
+  border: 1px solid #a35b22;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #7a4216;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
 .proof-body {
   margin: 20px 0;
 }
@@ -132,6 +171,17 @@ body {
   }
   .proof-actions, .evidence-summary {
     display: none;
+  }
+  .trial-banner {
+    max-width: none;
+    margin: 0 0 8mm;
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .missing-slot {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .proof-sheet {
     background: white;

@@ -146,7 +146,9 @@ export function materialFor(recipe, role, variant) {
       }
       contentType = 'image/svg+xml; charset=utf-8';
       const narrow = variant === 'hero-narrow' || (variant === 'retry' && recipe.paper === 'narrow');
-      if (recipe.preset === 'retry' && variant !== 'retry') {
+      const firstDeliveryFails = recipe.preset === 'retry' && variant !== 'retry';
+      const everyDeliveryFails = recipe.preset === 'retry-lost';
+      if (firstDeliveryFails || everyDeliveryFails) {
         status = 503;
         parts = ['图稿暂未交付'];
         contentType = 'text/plain; charset=utf-8';

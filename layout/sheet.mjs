@@ -11,8 +11,21 @@ const model = {
   annex: null,
   notes: [],
   styleReady: false,
-  copyReady: byId('lead').dataset.copy === 'initial'
+  copyReady: byId('lead').dataset.copy === 'initial',
+  hero: {
+    state: 'loading',
+    attempts: 0,
+    autoResend: false,
+    resendInFlight: false,
+    reason: ''
+  }
 };
+
+function heroReady() {
+  return model.hero.state === 'ready';
+}
+
+let coverSequence = 0;
 
 function setCopy(data, state) {
   if (data.title !== undefined) {
@@ -82,6 +95,93 @@ function watchImage(image, role) {
   }
 }
 
+function noteHeroReady() {
+  model.hero.state = 'ready';
+  model.hero.resendInFlight = false;
+  model.hero.reason = '';
+  const cover = byId('cover-art');
+  note('图稿', `主图：${cover.naturalWidth} × ${cover.naturalHeight}`);
+}
+
+function watchCover() {
+  const cover = byId('cover-art');
+  if (!cover) {
+    return;
+  }
+  coverSequence += 1;
+  model.hero.attempts = 1;
+  bindCoverRequest(cover);
+}
+
+function bindCoverRequest(cover) {
+  const sequence = coverSequence;
+  const attempt = model.hero.attempts;
+  cover.addEventListener('load', () => {
+    if (sequence !== coverSequence) {
+      return;
+    }
+    noteHeroReady();
+  }, { once: true });
+  cover.addEventListener('error', () => {
+    if (sequence !== coverSequence) {
+      return;
+    }
+    handleCoverFailure(attempt);
+  }, { once: true });
+  if (cover.complete) {
+    if (cover.naturalWidth) {
+      noteHeroReady();
+    } else {
+      handleCoverFailure(attempt);
+    }
+  }
+}
+
+function handleCoverFailure(attempt) {
+  if (attempt !== model.hero.attempts) {
+    return;
+  }
+  model.hero.resendInFlight = false;
+  if (attempt === 1) {
+    model.hero.state = 'resending';
+    model.hero.autoResend = true;
+    reportError('主图首次交付中断，正在自动补送');
+    sendCoverResend();
+    return;
+  }
+  model.hero.state = 'missing';
+  model.hero.reason = '主图补送仍未交付，保留原图位';
+  reportError('主图补送仍未交付，已保留原图位，可存缺图试样');
+}
+
+function sendCoverResend() {
+  const cover = byId('cover-art');
+  const candidate = byId('narrow-source');
+  if (candidate) {
+    candidate.remove();
+  }
+  coverSequence += 1;
+  model.hero.attempts += 1;
+  model.hero.resendInFlight = true;
+  cover.src = assetPath(config.token, 'hero', 'retry');
+  bindCoverRequest(cover);
+}
+
+function requestCoverResend(manual) {
+  if (model.hero.state === 'ready' || model.hero.state === 'missing') {
+    return false;
+  }
+  if (model.hero.resendInFlight) {
+    if (manual) {
+      deliver({ type: 'feedback', message: '补送已在途，不再重复发稿' });
+    }
+    return false;
+  }
+  note('图稿', '编辑发起补送');
+  sendCoverResend();
+  return true;
+}
+
 async function localData(role) {
   const response = await fetch(assetPath(config.token, role));
   if (!response.ok) {
@@ -120,13 +220,9 @@ async function applyRevision(role) {
 }
 
 function retryCover() {
-  const cover = byId('cover-art');
-  const candidate = byId('narrow-source');
-  if (candidate) {
-    candidate.remove();
+  if (!requestCoverResend(true)) {
+    note('图稿', '手动补送被拦下：补送在途或本轮已无补送额度');
   }
-  cover.src = assetPath(config.token, 'hero', 'retry');
-  note('图稿', '编辑发起补送');
 }
 
 function summarize(at) {
@@ -139,6 +235,7 @@ function summarize(at) {
     copyReady: model.copyReady,
     styleReady: model.styleReady,
     revision: model.revision,
+    artwork: { ...model.hero },
     notes: model.notes.slice(),
     geometry,
     document: {
@@ -152,7 +249,7 @@ function summarize(at) {
 }
 
 installDraftEvents();
-watchImage(byId('cover-art'), '主图');
+watchCover();
 watchImage(byId('inset-art'), '局部图');
 prepareAnnex();
 

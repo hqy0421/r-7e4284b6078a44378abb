@@ -55,6 +55,7 @@ export const presets = Object.freeze({
   narrow: { label: '窄版图稿', hint: '首屏采用竖幅路线图，可观察图片到达前后的占位。', edition: 'river-news', paper: 'narrow' },
   slowstyle: { label: '慢样式', hint: '正文先到，正式样式稍后到达。', edition: 'market-bulletin' },
   retry: { label: '图稿中断', hint: '首次图稿交付返回临时不可用，台面可以补送。', edition: 'river-news' },
+  'retry-lost': { label: '补送再断', hint: '首次图稿与自动补送均中断，仅可存缺图试样试印。', edition: 'river-news' },
   compare: { label: '并排校样', hint: '在对照入口比较两种优先意图，用同一刊物配方。', edition: 'market-bulletin', paper: 'narrow' },
   queue: { label: '交付积压', hint: '单线路且已有占用，可在等待时提高图稿优先。', edition: 'river-news' },
   excerpt: { label: '摘要迟到', hint: '刊头随初稿出现，后送稿件脚本提供核定导语。', edition: 'river-news' },

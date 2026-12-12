@@ -22,6 +22,7 @@ const lab = Object.freeze({
   narrow: { heroDelay: 850 },
   slowstyle: { styleDelay: 850, draftDelay: 140, heroDelay: 520 },
   retry: { heroDelay: 270 },
+  'retry-lost': { heroDelay: 270 },
   compare: { heroDelay: 320, windowMs: 1800 },
   queue: { styleDelay: 155, heroDelay: 180, ornamentDelay: 785, slots: 1, windowMs: 3200 },
   excerpt: { draftDelay: 1050, heroDelay: 380 },

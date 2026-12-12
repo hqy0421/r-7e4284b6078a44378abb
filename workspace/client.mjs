@@ -93,7 +93,7 @@ async function begin(kind) {
   }
 }
 
-async function sign() {
+async function saveProof(kind) {
   const run = active;
   if (!run?.sample || view.isSaving) {
     return;
@@ -104,9 +104,12 @@ async function sign() {
   try {
     const proof = await deskRequest('/api/proofs', {
       token: run.run.token,
-      trace: run.sample
+      trace: run.sample,
+      kind
     });
-    view.message(`已存签：${proof.title}`);
+    view.message(kind === 'trial'
+      ? `已存缺图试样（仅供试印，非正式签样）：${proof.title}`
+      : `已存签：${proof.title}`);
     await refreshArchive();
   } catch (error) {
     view.message(error.message);
@@ -115,6 +118,9 @@ async function sign() {
     update();
   }
 }
+
+const sign = () => void saveProof('formal');
+const signTrial = () => void saveProof('trial');
 
 function bind(id, action) {
   document.querySelector(`#${id}`).addEventListener('click', action);
@@ -139,11 +145,27 @@ bind('compare', () => void begin('compare'));
 bind('warm', () => void begin('warm'));
 bind('capture', () => active?.capture());
 bind('promote', () => active?.promote().catch(error => view.message(error.message)));
-bind('retry', () => active?.command('retry'));
+bind('retry', () => {
+  const artwork = active?.sample?.artwork;
+  if (artwork?.resendInFlight) {
+    view.message('补送已在途，不再重复发稿');
+    return;
+  }
+  if (artwork?.state === 'missing') {
+    view.message('本轮补送额度已用完，可存缺图试样后按配方重跑');
+    return;
+  }
+  if (artwork?.state === 'ready') {
+    view.message('主图已在原位落图，无需补送');
+    return;
+  }
+  active?.command('retry');
+});
 bind('annex-action', () => active?.command('annex'));
 bind('revise', () => active?.command('revise'));
 bind('urgent', () => active?.command('urgent'));
-bind('sign', () => void sign());
+bind('sign', sign);
+bind('sign-trial', signTrial);
 bind('refresh-archive', () => void refreshArchive());
 
 for (const button of document.querySelectorAll('[data-view]')) {

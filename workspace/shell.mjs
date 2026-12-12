@@ -88,6 +88,7 @@ function evidencePanel() {
   </div>
   <div class="actions signing">
     <button id="sign" type="button" class="primary" disabled>存签当前轮</button>
+    <button id="sign-trial" type="button" disabled>存缺图试样</button>
     <span id="sign-note" role="status"></span>
   </div>
 </section>`;
