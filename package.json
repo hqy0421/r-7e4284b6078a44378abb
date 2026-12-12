@@ -1,0 +1,13 @@
+{
+  "name": "resource-priority-press",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/start.mjs",
+    "test": "node --test tests/native.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
+  }
+}

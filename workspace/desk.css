@@ -1,0 +1,312 @@
+:root {
+  color-scheme: light;
+  --ink: #182e29;
+  --subtle: #54645b;
+  --stock: #f1f0e7;
+  --panel: #fcfcf6;
+  --border: #c9d1c5;
+  --accent: #245847;
+  --tint: #e8efe5;
+  --radius: 10px;
+  font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  background: var(--stock);
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button, select, input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f9faf2;
+  min-height: 36px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--tint);
+}
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid #3d7764;
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+button.primary:hover:not(:disabled) {
+  background: #1d4438;
+}
+.desk-header {
+  min-height: 101px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: #173e34;
+  color: #f0f3e8;
+  padding: 24px max(20px, calc((100vw - 1220px) / 2)) 16px;
+  border-bottom: 4px solid #98a98b;
+  gap: 18px;
+}
+.brand {
+  font-size: 12px;
+  letter-spacing: .055em;
+  color: #d7e4d4;
+}
+.desk-header h1 {
+  font-size: clamp(28px, 4vw, 43px);
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 720;
+  white-space: nowrap;
+}
+.desk-caption {
+  text-align: right;
+  color: #d7e4d4;
+  font-size: 13px;
+}
+.desk-main {
+  display: grid;
+  gap: 15px;
+  max-width: 1256px;
+  margin: 0 auto;
+  padding: 17px 18px 35px;
+}
+.panel {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(11px, 2vw, 22px);
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+.panel-heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.panel-heading p {
+  margin: 0;
+  color: var(--subtle);
+  font-size: 13px;
+}
+.recipe-grid, .condition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 9px;
+}
+.recipe-grid label, .numeric-field {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  font-size: 13px;
+  color: var(--subtle);
+}
+.recipe-grid select, .number input {
+  min-width: 0;
+  width: 100%;
+  padding: 6px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 36px;
+  background: white;
+  color: var(--ink);
+}
+.number {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.conditions {
+  margin: 10px 0;
+  font-size: 13px;
+}
+.conditions summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.condition-grid {
+  margin: 6px 0 8px;
+}
+.actions, .control-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.control-strip button, .tab-switch button {
+  font-size: 13px;
+}
+.control-strip {
+  margin: 0 0 11px;
+}
+.frames {
+  display: grid;
+  gap: 10px;
+}
+.compare-frames {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.frame-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.frame-heading {
+  background: var(--tint);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  color: var(--accent);
+}
+.paper-scroll {
+  max-height: 690px;
+  overflow: auto;
+  background: repeating-linear-gradient(-45deg, #eef1e8, #eef1e8 8px, #e9ede3 8px, #e9ede3 16px);
+}
+.paper-scroll iframe {
+  display: block;
+  background: #fffff7;
+  flex: none;
+  border: 0;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.metric-grid div {
+  padding: 6px 10px;
+  background: var(--tint);
+  border: 1px solid #dbe4d8;
+  border-radius: 6px;
+}
+.metric-grid dt {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.metric-grid dd {
+  margin: 2px 0 0;
+  font: 600 17px/1.2 ui-monospace, Consolas, monospace;
+}
+.tab-switch {
+  margin: 10px 0 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tab-switch [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 650;
+}
+.table-scroll {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-height: 340px;
+}
+.observe-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.observe-table th, .observe-table td {
+  text-align: left;
+  padding: 5px 9px;
+  border-bottom: 1px solid #e3e8de;
+  font-variant-numeric: tabular-nums;
+}
+.observe-table th {
+  background: #f0f3ea;
+  color: var(--accent);
+  position: sticky;
+  top: 0;
+  font-weight: 680;
+}
+.observe-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.placeholder {
+  margin: 6px 0;
+  padding: 10px;
+  color: var(--subtle);
+  font-size: 13px;
+}
+.signing {
+  margin-top: 10px;
+}
+#sign-note {
+  color: var(--accent);
+  font-size: 13px;
+}
+.record-list {
+  display: grid;
+  gap: 8px;
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+}
+.record-list li {
+  display: grid;
+  grid-template-columns: minmax(180px, 3fr) minmax(100px, 2fr);
+  gap: 3px 12px;
+  align-items: baseline;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #e3e8de;
+}
+.record-list li:last-child {
+  border-bottom: 0;
+}
+.record-list small, .record-list span {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.record-list small {
+  grid-column: 1 / -1;
+}
+.record-link {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@media (max-width: 690px) {
+  .desk-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .desk-caption {
+    text-align: left;
+  }
+  .compare-frames {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

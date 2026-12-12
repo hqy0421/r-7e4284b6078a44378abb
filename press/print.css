@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  font: 15px/1.55 system-ui, "Microsoft YaHei", sans-serif;
+  color: #182925;
+  background: #ecede5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.proof-actions {
+  max-width: 920px;
+  padding: 18px 22px 12px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.proof-actions a, .proof-actions button {
+  border: 1px solid #aeb8ab;
+  color: #234a3e;
+  background: #fbfbf4;
+  border-radius: 6px;
+  padding: 6px 12px;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.proof-actions button:last-child {
+  margin-left: auto;
+  background: #234a3e;
+  color: white;
+}
+.proof-sheet {
+  margin: 0 auto 24px;
+  max-width: 880px;
+  padding: clamp(20px, 5vw, 60px);
+  border-top: 9px solid #22614e;
+  background: #fffdf5;
+}
+.proof-masthead {
+  margin: 0;
+  letter-spacing: .14em;
+  color: #28624f;
+  font-weight: 670;
+  font-size: 15px;
+}
+.proof-sheet h1 {
+  margin: 4px 0 10px;
+  line-height: 1.17;
+  font-family: Georgia, "Songti SC", "SimSun", serif;
+  font-size: clamp(29px, 6vw, 52px);
+  font-weight: 750;
+}
+.proof-deck {
+  margin: 0 0 12px;
+  color: #28624f;
+  font-weight: 650;
+}
+.proof-lead {
+  margin-top: 0;
+  max-width: 48em;
+}
+.proof-art {
+  margin: 18px 0;
+}
+.proof-art img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  object-position: center;
+}
+.proof-art figcaption {
+  color: #335645;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.proof-body {
+  margin: 20px 0;
+}
+.evidence-summary {
+  border-top: 1px solid #aeb8ab;
+  font-size: 13px;
+  margin-top: 24px;
+  padding-top: 12px;
+}
+.evidence-summary h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.proof-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.proof-meta dt {
+  font-weight: 650;
+}
+.proof-meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.evidence-summary details {
+  border-top: 1px solid #d5ddd0;
+  padding: 8px 0;
+}
+.evidence-summary summary {
+  cursor: pointer;
+  color: #28624f;
+  font-weight: 650;
+}
+.proof-materials {
+  padding-left: 0;
+  list-style: none;
+}
+.proof-materials li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid #e4e8df;
+}
+@media print {
+  :root {
+    background: white;
+    font-size: 11pt;
+  }
+  .proof-actions, .evidence-summary {
+    display: none;
+  }
+  .proof-sheet {
+    background: white;
+    margin: 0;
+    padding: 4mm;
+  }
+  .proof-art {
+    break-inside: avoid;
+  }
+  [data-preset="slowstyle"] .proof-deck {
+    display: none;
+  }
+}
